@@ -1,0 +1,71 @@
+<script type="text/javascript">
+  RED.nodes.registerType("formgong in", {
+    category: "network",
+    color: "#a6b0f0",
+    defaults: {
+      name: { value: "" },
+      account: { value: "", type: "formgong-config", required: true },
+      formId: { value: "", required: true },
+      interval: { value: 60, required: true, validate: function (v) { return Number(v) >= 30; } },
+      includeSpam: { value: false },
+      sendExisting: { value: false },
+    },
+    inputs: 0,
+    outputs: 1,
+    icon: "formgong.svg",
+    paletteLabel: "formgong in",
+    label: function () {
+      return this.name || "new Formgong submission";
+    },
+  });
+</script>
+
+<script type="text/html" data-template-name="formgong in">
+  <div class="form-row">
+    <label for="node-input-account"><i class="fa fa-user"></i> Account</label>
+    <input type="text" id="node-input-account" />
+  </div>
+  <div class="form-row">
+    <label for="node-input-formId"><i class="fa fa-list-alt"></i> Form id</label>
+    <input type="text" id="node-input-formId" />
+  </div>
+  <div class="form-row">
+    <label for="node-input-interval"><i class="fa fa-clock-o"></i> Check every</label>
+    <input type="number" id="node-input-interval" min="30" style="width: 80px" /> seconds
+  </div>
+  <div class="form-row">
+    <label>&nbsp;</label>
+    <input type="checkbox" id="node-input-includeSpam" style="display: inline-block; width: auto; vertical-align: top" />
+    <label for="node-input-includeSpam" style="width: auto">Include spam</label>
+  </div>
+  <div class="form-row">
+    <label>&nbsp;</label>
+    <input type="checkbox" id="node-input-sendExisting" style="display: inline-block; width: auto; vertical-align: top" />
+    <label for="node-input-sendExisting" style="width: auto">On deploy, also send the submissions that already exist</label>
+  </div>
+  <div class="form-row">
+    <label for="node-input-name"><i class="fa fa-tag"></i> Name</label>
+    <input type="text" id="node-input-name" />
+  </div>
+</script>
+
+<script type="text/html" data-help-name="formgong in">
+  <p>Sends a message for each new submission to a Formgong form.</p>
+  <h3>Outputs</h3>
+  <dl class="message-properties">
+    <dt>payload <span class="property-type">object</span></dt>
+    <dd><code>{ id, created_at, fields }</code>: the submission, with the fields the visitor filled in.</dd>
+    <dt>formId <span class="property-type">string</span></dt>
+    <dd>The form the submission belongs to (also in <code>msg.topic</code>).</dd>
+  </dl>
+  <h3>Details</h3>
+  <p>
+    The node checks the form every <i>N</i> seconds (at least 30) and sends only submissions it has not seen. It works
+    behind a firewall: Node-RED calls Formgong, nothing calls Node-RED.
+  </p>
+  <p>
+    It remembers what it has seen only while it runs. After a restart or a new deploy it starts from the current
+    submissions, so ones that arrived while Node-RED was down are not sent; tick the box above to send them on deploy.
+  </p>
+  <p>Field values were typed by website visitors. Treat them as untrusted text.</p>
+</script>

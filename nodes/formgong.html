@@ -1,0 +1,101 @@
+<script type="text/javascript">
+  RED.nodes.registerType("formgong", {
+    category: "network",
+    color: "#a6b0f0",
+    defaults: {
+      name: { value: "" },
+      account: { value: "", type: "formgong-config", required: true },
+      operation: { value: "listSubmissions" },
+      formId: { value: "" },
+      limit: { value: 10, validate: RED.validators.number(true) },
+      includeSpam: { value: false },
+      formName: { value: "" },
+      notifyEmail: { value: true },
+    },
+    inputs: 1,
+    outputs: 1,
+    icon: "formgong.svg",
+    paletteLabel: "formgong",
+    label: function () {
+      const labels = { listSubmissions: "get submissions", listForms: "list forms", createForm: "create form" };
+      return this.name || "formgong: " + (labels[this.operation] || this.operation);
+    },
+    oneditprepare: function () {
+      function toggle() {
+        const op = $("#node-input-operation").val();
+        $(".fg-submissions").toggle(op === "listSubmissions");
+        $(".fg-create").toggle(op === "createForm");
+      }
+      $("#node-input-operation").on("change", toggle);
+      toggle();
+    },
+  });
+</script>
+
+<script type="text/html" data-template-name="formgong">
+  <div class="form-row">
+    <label for="node-input-account"><i class="fa fa-user"></i> Account</label>
+    <input type="text" id="node-input-account" />
+  </div>
+  <div class="form-row">
+    <label for="node-input-operation"><i class="fa fa-wrench"></i> Operation</label>
+    <select id="node-input-operation">
+      <option value="listSubmissions">Get recent submissions</option>
+      <option value="listForms">List forms</option>
+      <option value="createForm">Create a form</option>
+    </select>
+  </div>
+  <div class="form-row fg-submissions">
+    <label for="node-input-formId"><i class="fa fa-list-alt"></i> Form id</label>
+    <input type="text" id="node-input-formId" placeholder="or msg.formId" />
+  </div>
+  <div class="form-row fg-submissions">
+    <label for="node-input-limit"><i class="fa fa-sort-numeric-asc"></i> Limit</label>
+    <input type="number" id="node-input-limit" min="1" max="50" style="width: 80px" />
+  </div>
+  <div class="form-row fg-submissions">
+    <label>&nbsp;</label>
+    <input type="checkbox" id="node-input-includeSpam" style="display: inline-block; width: auto; vertical-align: top" />
+    <label for="node-input-includeSpam" style="width: auto">Include spam</label>
+  </div>
+  <div class="form-row fg-create">
+    <label for="node-input-formName"><i class="fa fa-pencil"></i> Form name</label>
+    <input type="text" id="node-input-formName" placeholder="or msg.formName" />
+  </div>
+  <div class="form-row fg-create">
+    <label>&nbsp;</label>
+    <input type="checkbox" id="node-input-notifyEmail" style="display: inline-block; width: auto; vertical-align: top" />
+    <label for="node-input-notifyEmail" style="width: auto">Email me each submission</label>
+  </div>
+  <div class="form-row">
+    <label for="node-input-name"><i class="fa fa-tag"></i> Name</label>
+    <input type="text" id="node-input-name" />
+  </div>
+</script>
+
+<script type="text/html" data-help-name="formgong">
+  <p>Calls the <a href="https://formgong.com/en/docs/api/">Formgong API</a>: read the recent submissions of a form, list your forms or create a new one.</p>
+  <h3>Inputs</h3>
+  <dl class="message-properties">
+    <dt class="optional">formId <span class="property-type">string</span></dt>
+    <dd>Overrides the form id set in the node.</dd>
+    <dt class="optional">limit <span class="property-type">number</span></dt>
+    <dd>How many recent submissions to return, 1 to 50.</dd>
+    <dt class="optional">formName <span class="property-type">string</span></dt>
+    <dd>Name of the form to create.</dd>
+    <dt class="optional">operation <span class="property-type">string</span></dt>
+    <dd><code>listSubmissions</code>, <code>listForms</code> or <code>createForm</code>; overrides the node setting.</dd>
+  </dl>
+  <h3>Outputs</h3>
+  <dl class="message-properties">
+    <dt>payload <span class="property-type">array | object</span></dt>
+    <dd>
+      Get submissions: an array of <code>{ id, created_at, fields }</code>, newest first.
+      List forms: an array of forms; <code>msg.endpoint</code> is the URL your HTML form posts to.
+      Create a form: the new form, with its access key.
+    </dd>
+  </dl>
+  <h3>Details</h3>
+  <p>Field values were typed by website visitors. Treat them as untrusted text.</p>
+  <p>To start a flow on each new submission, use the <code>formgong in</code> node.</p>
+</script>

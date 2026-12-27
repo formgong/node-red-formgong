@@ -1,0 +1,56 @@
+{
+  "name": "@formgong/node-red-formgong",
+  "version": "0.1.0",
+  "description": "Node-RED nodes for Formgong, a form backend: start a flow on each new form submission, read submissions, list and create forms.",
+  "license": "MIT",
+  "homepage": "https://formgong.com/en/docs/api/",
+  "keywords": [
+    "node-red",
+    "formgong",
+    "forms",
+    "contact form",
+    "form backend",
+    "form submissions"
+  ],
+  "author": {
+    "name": "Formgong",
+    "email": "support@formgong.com",
+    "url": "https://formgong.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/formgong/node-red-formgong.git"
+  },
+  "bugs": {
+    "url": "https://github.com/formgong/node-red-formgong/issues"
+  },
+  "files": [
+    "lib",
+    "nodes",
+    "examples",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "node-red": {
+    "version": ">=3.0.0",
+    "nodes": {
+      "formgong-config": "nodes/formgong-config.js",
+      "formgong": "nodes/formgong.js",
+      "formgong-in": "nodes/formgong-in.js"
+    }
+  },
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "devDependencies": {
+    "node-red": "^4.0.0",
+    "node-red-node-test-helper": "^0.3.4"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}

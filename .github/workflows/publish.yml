@@ -1,0 +1,31 @@
+# Publishes to npm when a tag equal to the package.json version is pushed (e.g. 0.1.0).
+# Auth: npm Trusted Publisher (OIDC) for formgong/node-red-formgong, workflow publish.yml.
+# Before the package exists on npm, a one-time NPM_TOKEN repository secret is used instead.
+name: Publish
+
+on:
+  push:
+    tags:
+      - '*.*.*'
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Use npm 11 (trusted publishing)
+        run: npm install -g npm@11
+      - name: Tag must match package.json version
+        run: test "$(node -p "require('./package.json').version")" = "${GITHUB_REF_NAME}"
+      - name: Publish
+        run: |
+          if [ -n "$NPM_TOKEN" ]; then npm config set //registry.npmjs.org/:_authToken "$NPM_TOKEN"; fi
+          npm publish --provenance --access public
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}

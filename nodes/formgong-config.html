@@ -1,0 +1,45 @@
+<script type="text/javascript">
+  RED.nodes.registerType("formgong-config", {
+    category: "config",
+    defaults: {
+      name: { value: "" },
+      baseUrl: { value: "https://formgong.com", required: true },
+    },
+    credentials: {
+      apiToken: { type: "password" },
+    },
+    label: function () {
+      return this.name || "Formgong";
+    },
+  });
+</script>
+
+<script type="text/html" data-template-name="formgong-config">
+  <div class="form-row">
+    <label for="node-config-input-name"><i class="fa fa-tag"></i> Name</label>
+    <input type="text" id="node-config-input-name" placeholder="Formgong" />
+  </div>
+  <div class="form-row">
+    <label for="node-config-input-apiToken"><i class="fa fa-key"></i> API token</label>
+    <input type="password" id="node-config-input-apiToken" placeholder="fgp_..." />
+  </div>
+  <div class="form-row">
+    <label for="node-config-input-baseUrl"><i class="fa fa-globe"></i> Base URL</label>
+    <input type="text" id="node-config-input-baseUrl" />
+  </div>
+</script>
+
+<script type="text/html" data-help-name="formgong-config">
+  <p>Your Formgong account, used by the <code>formgong</code> and <code>formgong in</code> nodes.</p>
+  <h3>Properties</h3>
+  <dl class="message-properties">
+    <dt>API token <span class="property-type">string</span></dt>
+    <dd>
+      Create one in the Formgong dashboard under <b>Settings → Integrations &amp; API</b>. Give it read access to
+      submissions, and write access to forms if you want to create forms from Node-RED.
+    </dd>
+    <dt>Base URL <span class="property-type">string</span></dt>
+    <dd>Leave it as <code>https://formgong.com</code>.</dd>
+  </dl>
+  <p>API reference: <a href="https://formgong.com/en/docs/api/">formgong.com/en/docs/api</a>.</p>
+</script>

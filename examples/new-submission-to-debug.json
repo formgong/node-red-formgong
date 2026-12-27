@@ -1,0 +1,64 @@
+[
+  {
+    "id": "fg_in_1",
+    "type": "formgong in",
+    "name": "",
+    "account": "fg_cfg_1",
+    "formId": "",
+    "interval": 60,
+    "includeSpam": false,
+    "sendExisting": false,
+    "x": 160,
+    "y": 80,
+    "wires": [["fg_dbg_1"]]
+  },
+  {
+    "id": "fg_dbg_1",
+    "type": "debug",
+    "name": "new submission",
+    "active": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 400,
+    "y": 80,
+    "wires": []
+  },
+  {
+    "id": "fg_inject_1",
+    "type": "inject",
+    "name": "list my forms",
+    "props": [],
+    "repeat": "",
+    "once": false,
+    "x": 150,
+    "y": 160,
+    "wires": [["fg_list_1"]]
+  },
+  {
+    "id": "fg_list_1",
+    "type": "formgong",
+    "name": "",
+    "account": "fg_cfg_1",
+    "operation": "listForms",
+    "x": 360,
+    "y": 160,
+    "wires": [["fg_dbg_2"]]
+  },
+  {
+    "id": "fg_dbg_2",
+    "type": "debug",
+    "name": "forms",
+    "active": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 560,
+    "y": 160,
+    "wires": []
+  },
+  {
+    "id": "fg_cfg_1",
+    "type": "formgong-config",
+    "name": "Formgong",
+    "baseUrl": "https://formgong.com"
+  }
+]
